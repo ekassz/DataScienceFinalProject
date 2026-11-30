@@ -27,8 +27,7 @@ labor market trends, and human-AI interaction.
 
 #### Additional Data collection 
 
-Building a classifier and web scraping tool to parse through data in the following
-Universities:
+We are building a classifier from using an API (SocialCrawl) and web scraping tool to parse through data in the following Universities:
 
 - Daffodil International University                      
 - American International University-Bangladesh            
@@ -36,13 +35,31 @@ Universities:
 - Jahangirnagar University                                
 - Chittagong University of Engineering and Technology
 
-#### For the classifier, we are using a scraper API from 
-[SocialCrawl](https://www.socialcrawl.dev/)
+#### Classifier and web-scraped data
 
-- The goal is to find any mention of AI usage, events, or education being
-promoted by the universities' clubs.
-- We specifically focused on promotions through Instagram club accounts:
-    - [Daffodil University Clubs](https://clubs.daffodilvarsity.edu.bd/)
+We use the [SocialCrawl](https://www.socialcrawl.dev/) API to collect public
+posts from university club Instagram and Facebook accounts. Our classifier flags posts that
+mention AI and appear to promote an event, allowing us to compare the visible
+promotion of AI-related events across clubs and universities.
+
+When building our classifier we wanted to focus on 2 keys events:
+- **AI Posts:** We categorized this into posts that included words such as: 
+    - "ai", "a.i.", "artificial intelligence", "machine learning", "generative ai", "genai", "chatgpt", "gemini", "claude", "llm", "deep learning", "neural network", "data science", "prompt engineering"
+- **Event Post:** We categorized this into posts that included words such as:
+    - "event", "seminar", "workshop", "conference", "symposium", "webinar",
+    "talk", "meetup", "bootcamp", "hackathon", "summit", "masterclass",
+    "competition", "register", "join us"
+
+After classfying these 2 keys, we wanted to record whether or not they were AI-related events for each club at each university. This helped as create additional context to answer the question: Do universities with less AI-related events also report higher AI-related career anxiety among students?
+
+We can then compare the number and share of collected posts classified as AI-event promotions with the survey's university-level career-anxiety results. This is exploratory evidence of an association, not proof that lower university AI engagement causes greater student anxiety. Counts represent classified posts rather than confirmed, unique events, and reflect only the club accounts and posts captured by the scrape and classifier.
+
+We specifically focused on promotions through Instagram and Facebook club accounts, including:
+- [Daffodil University Clubs](https://clubs.daffodilvarsity.edu.bd/)
+- [American International University-Bangladesh](https://www.aiub.edu/oncampus/clubs)
+- [Dhaka University](https://www.du.ac.bd/students/StudentOrganization)
+- [Jahangirnagar University](https://juniv.edu/)
+- [University of Chittagong](https://cu.ac.bd/student-organizations-and-clubs/)
     
 #### Research Question
 How, and to what extent, is the use of AI in higher education correlated with
