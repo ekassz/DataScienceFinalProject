@@ -4,9 +4,7 @@
 
 ## Project Overview
 
-This project examines whether students’ engagement with AI and the AI exposure of their intended careers are associated with career anxiety. We use survey data from 3,156 students at five universities in Bangladesh. Students’ AI engagement is measured through self-reported AI knowledge, and intended careers are matched to standardized occupations to assign an AI Occupational Exposure (AIOE) score. We also collected 678 public Instagram and Facebook posts from university clubs to identify visible AI-related activity.
-
-Our analysis estimates OLS models with robust standard errors and uses ordered logit and probit models as robustness checks. The results suggest that higher AIOE and higher AI knowledge are associated with lower career anxiety, while more pessimistic views about AI replacing jobs are associated with greater anxiety. These are associations, not causal effects.
+Artificial intelligence (AI) has quickly become part of everyday life in higher education, with students using it to study, write, and solve problems. While these tools can support learning, they are also changing the job market that graduates are preparing to enter, raising uncertainty about which careers will remain secure. This uncertainty can lead to career anxiety, or worry about future employment and professional prospects. Understanding how students' use of AI relates to these feelings is important for universities that want to prepare their students for an AI-driven workplace while supporting their well-being. This project therefore explores the relationship between the use of AI and career anxiety among students in higher education.
 
 ### Research Questions
 
@@ -17,13 +15,13 @@ Our analysis estimates OLS models with robust standard errors and uses ordered l
 
 ## Data
 
-The primary survey dataset, contributed by Islam et al. (2026) and available from [Mendeley Data](https://data.mendeley.com/datasets/r3xh8sd764/3), contains responses from students at Daffodil International University, Jahangirnagar University, American International University-Bangladesh, the University of Dhaka, and Chittagong University of Engineering and Technology. It includes measures of AI knowledge and use, perceptions of AI’s effects on careers, and self-reported career anxiety.
+The dataset we are using is from Mendeley Data contributed by Islam et al., 2026. This dataset contains survey responses from 3,156 students across five Bangladeshi universities (Daffodil International University, Jahangirnagar University, American International University-Bangladesh, University of Dhaka, and Chittagong University of Engineering and Technology). It captures students' knowledge and use of AI tools, how much they see AI as a threat to their desired careers, and their self-reported career anxiety. The data can support research on career anxiety, labor market trends, and human-AI interaction.
 
 See the [`Data/`](Data/) folder for project data sources. The [`aioe_anxiety/`](aioe_anxiety/) folder contains the additional data and work used in the AIOE analysis.
 
 ## Data Collection
 
-### Social Media Posts
+### Social Media Data
 
 We used the [SocialCrawl API](https://www.socialcrawl.dev/) to collect public posts from university club Instagram and Facebook accounts. A classifier flags posts that mention AI and appear to promote an event, allowing us to compare visible AI-related activity across clubs and universities. Collection and classification code is in [`social_media_AI_events_collection/`](social_media_AI_events_collection/).
 
@@ -35,7 +33,7 @@ Sources for the university club pages:
 - [Jahangirnagar University Clubs](https://juniv.edu/)
 - [University of Chittagong Clubs](https://cu.ac.bd/student-organizations-and-clubs/)
 
-### University Information
+### University-Specific Information
 
 The [`webScraper.ipynb`](webScraper.ipynb) notebook collects university sector and founding-year information from Wikipedia for use alongside the survey and social media data.
 
