@@ -35,14 +35,14 @@ Sources for the university club pages:
 
 ### University-Specific Information
 
-The [`webScraper.ipynb`](webScraper.ipynb) notebook collects university sector and founding-year information from Wikipedia for use alongside the survey and social media data.
+The [`webScraper.ipynb`](Code/webScraper.ipynb) notebook collects university sector and founding-year information from Wikipedia for use alongside the survey and social media data.
 
 ## Analysis and Code
 
 The analysis files are organized by task:
 
-- **Explore the survey:** [`01_data_visualization.ipynb`](01_data_visualization.ipynb) cleans and summarizes the survey data and creates visualizations of AI knowledge, career paths, AI-tool use, and career anxiety.
-- **Estimate regression models:** [`Regression.ipynb`](Regression.ipynb) analyzes the relationship between AI knowledge, AIOE, and career anxiety using OLS, with ordered logit and probit robustness checks and marginal effects.
+- **Explore the survey:** [`01_data_visualization.ipynb`](Code/01_data_visualization.ipynb) cleans and summarizes the survey data and creates visualizations of AI knowledge, career paths, AI-tool use, and career anxiety.
+- **Estimate regression models:** [`Regression.ipynb`](Code/Regression.ipynb) analyzes the relationship between AI knowledge, AIOE, and career anxiety using OLS, with ordered logit and probit robustness checks and marginal effects.
 - **Match careers to AIOE scores:** [`aioe.ipynb`](aioe_anxiety/aioe.ipynb) matches students’ free-text career goals to standardized occupations and assigns AIOE scores.
 - **Analyze AIOE results:** [`stat_result.Rmd`](aioe_anxiety/stat_result.Rmd) estimates regression models relating AIOE and AI-related perceptions to career anxiety.
 
