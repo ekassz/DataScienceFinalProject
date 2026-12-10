@@ -1,0 +1,480 @@
+\documentclass[handout]{beamer}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{minted}
+\usepackage{smartdiagram}
+
+\newcommand\setItemnumber[1]{\setcounter{enumi}{\numexpr#1-1\relax}}
+
+% colors- can add others
+\definecolor{BeachStorm}{RGB}{227,223,186}
+\definecolor{nightsweat}{RGB}{26,31,30}
+\definecolor{TangyBlue}{RGB}{108,189,181}
+\definecolor{unrealFoodPills}{RGB}{108,189,181}
+\definecolor{aoi}{RGB}{105,210,231}
+\definecolor{prob.col}{RGB}{200,214,191}
+\definecolor{cadmiumgreen}{rgb}{0.0, 0.42, 0.24}
+\definecolor{dartmouthgreen}{HTML}{12312b}
+\definecolor{wheat}{rgb}{0.96, 0.87, 0.7}
+\definecolor{backgroundgray}{HTML}{e2e2e2}
+\definecolor{darkorchid}{rgb}{0.6, 0.2, 0.8}
+\definecolor{goldenyellow}{rgb}{1.0, 0.87, 0.0}
+\definecolor{springgreen}{RGB}{165, 215, 95}
+\definecolor{palegreen1}{HTML}{9aff9a}
+\definecolor{firebrick}{HTML}{b22222}
+\definecolor{darksalmon}{HTML}{e9967a}
+\definecolor{darkgreen}{HTML}{006400}
+\definecolor{imessageblue}{HTML}{1982FC}
+\definecolor{txtgreen}{HTML}{43CC47}
+
+\tikzset{description title/.append style={
+    signal, 
+    signal to=south, 
+    signal from=north,
+    yshift=-0.65cm,
+  }
+}
+
+
+%"palegreen1",- 	#9aff9a
+%               "Replied before COVID-19; not after" = "firebrick",
+%               "Replied neither period" = "darksalmon",
+%               "Replied to messages both periods" = "darkgreen"
+
+% code highlighting
+\usepackage{listings}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\usepackage{color, colortbl}
+%% maxwidth is the original width if it is less than linewidth
+%% otherwise use linewidth (to make sure the graphics do not exceed the margin)
+\mode<presentation>
+{
+  \usetheme{CambridgeUS}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{dolphin} % or try albatross, beaver, crane, ...
+  \usefonttheme{default}  % or try serif, structurebold, ...
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{footline}{
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \setbeamertemplate{page number in head/foot}[framenumber]%
+  \usebeamertemplate*{page number in head/foot}\kern1em\vskip2pt%
+}
+  \setbeamertemplate{itemize items}[default]
+\setbeamertemplate{enumerate items}[default]
+
+} 
+
+\beamerdefaultoverlayspecification{<+->}
+
+
+\makeatletter
+\def\maxwidth{ %
+  \ifdim\Gin@nat@width>\linewidth
+    \linewidth
+  \else
+    \Gin@nat@width
+  \fi
+}
+\makeatother
+
+\definecolor{fgcolor}{rgb}{0.345, 0.345, 0.345}
+\newcommand{\hlnum}[1]{\textcolor[rgb]{0.686,0.059,0.569}{#1}}%
+\newcommand{\hlstr}[1]{\textcolor[rgb]{0.192,0.494,0.8}{#1}}%
+\newcommand{\hlcom}[1]{\textcolor[rgb]{0.678,0.584,0.686}{\textit{#1}}}%
+\newcommand{\hlopt}[1]{\textcolor[rgb]{0,0,0}{#1}}%
+\newcommand{\hlstd}[1]{\textcolor[rgb]{0.345,0.345,0.345}{#1}}%
+\newcommand{\hlkwa}[1]{\textcolor[rgb]{0.161,0.373,0.58}{\textbf{#1}}}%
+\newcommand{\hlkwb}[1]{\textcolor[rgb]{0.69,0.353,0.396}{#1}}%
+\newcommand{\hlkwc}[1]{\textcolor[rgb]{0.333,0.667,0.333}{#1}}%
+\newcommand{\hlkwd}[1]{\textcolor[rgb]{0.737,0.353,0.396}{\textbf{#1}}}%
+
+\usepackage{framed}
+\makeatletter
+\newenvironment{kframe}{%
+ \def\at@end@of@kframe{}%
+ \ifinner\ifhmode%
+  \def\at@end@of@kframe{\end{minipage}}%
+  \begin{minipage}{\columnwidth}%
+ \fi\fi%
+ \def\FrameCommand##1{\hskip\@totalleftmargin \hskip-\fboxsep
+ \colorbox{shadecolor}{##1}\hskip-\fboxsep
+     % There is no \\@totalrightmargin, so:
+     \hskip-\linewidth \hskip-\@totalleftmargin \hskip\columnwidth}%
+ \MakeFramed {\advance\hsize-\width
+   \@totalleftmargin\z@ \linewidth\hsize
+   \@setminipage}}%
+ {\par\unskip\endMakeFramed%
+ \at@end@of@kframe}
+\makeatother
+
+\definecolor{shadecolor}{rgb}{.97, .97, .97}
+\definecolor{messagecolor}{rgb}{0, 0, 0}
+\definecolor{warningcolor}{rgb}{1, 0, 1}
+\definecolor{errorcolor}{rgb}{1, 0, 0}
+\newenvironment{knitrout}{}{} % an empty environment to be redefined in TeX
+\usepackage{soul}
+\newcommand{\hlg}[1]{{\sethlcolor{springgreen}\hl{#1}}}
+\makeatletter
+\let\HL\hl
+\renewcommand\hl{%
+  \let\set@color\beamerorig@set@color
+  \let\reset@color\beamerorig@reset@color
+  \HL}
+\makeatother
+\usepackage{alltt}
+
+
+
+\usepackage{subfigure}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{color}
+\usepackage{soul}
+\usepackage{mdframed}
+\usepackage[normalem]{ulem}
+\usepackage{caption}
+\usepackage{multicol}
+\usepackage{bm}
+\usepackage{hyperref}
+
+\usepackage{graphicx}
+\usepackage[english, ngerman]{babel}
+\usepackage{tikz}
+\hypersetup{colorlinks=true, citecolor=blue, linkcolor = TangyBlue, urlcolor = TangyBlue}
+
+
+\usetikzlibrary{arrows,shapes, positioning, calc, fit, trees, shapes.arrows}
+\tikzset{
+    between/.style args={#1 and #2}{
+         at = ($(#1)!0.5!(#2)$)
+    }
+}
+\tikzstyle{cblue}=[circle, draw, thin,fill=cyan!20, scale=0.8]
+\tikzstyle{qgre}=[rectangle, draw, thin,fill=green!20, scale=0.8]
+\tikzstyle{rpath}=[ultra thick, red, opacity=0.4]
+\tikzstyle{legend_isps}=[rectangle, rounded corners, thin,
+                       fill=gray!20, text=blue, draw]
+\usetikzlibrary{decorations.pathreplacing}
+\tikzset{text/.default=}
+
+\newcounter{saveenumi}
+\newcommand{\seti}{\setcounter{saveenumi}{\value{enumi}}}
+\newcommand{\conti}{\setcounter{enumi}{\value{saveenumi}}}
+
+\resetcounteronoverlays{saveenumi}
+
+\beamerdefaultoverlayspecification{<+->}
+
+
+\makeatletter
+\colorlet{beamer@blendedblue}{dartmouthgreen}
+\makeatother
+
+\setbeamercolor{subsection in head/foot}{fg=backgroundgray, bg=dartmouthgreen}
+
+
+\title{\large Data Science Final Project}
+\author{\small Zainab Adib, Emili Robles, Salma Emjaheed, Boxiong Wang }
+
+
+\date{PPOL5203: Final Class Status Update}
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+
+%applied scientific research team embedded in district government
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame} 
+
+\begin{frame}{Outline}
+
+\begin{itemize}
+    \item Motivation
+    \item Research Questions
+    \item Data
+    \item Methods
+    \item Results thus far
+    \item Limitations/Next Steps
+\end{itemize}
+    
+\end{frame}
+
+\section{Intro}
+
+\begin{frame}{Motivation: Background}
+    \begin{figure}
+    \centering
+    \includegraphics[width=0.75\textwidth,
+    height=0.8\textheight]{figs/Gallup_Context.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Motivation}
+\large 
+\begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+         \item \small University students face uncertainty about how AI may affect their future employment opportunities and career prospects. 
+        \item \small Universities play an important role in preparing students for an evolving labor market.
+        \item \small Understanding students' AI-related career anxiety can help universities identify gaps in career preparation and workforce readiness.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figs/MostFreqUsedAItools.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+\section{Data and methods}
+
+\begin{frame}{Data Description}
+\begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item \small We first focused on an online student survey from Bangladesh universities.
+        \item \small 3157 rows and 13 columns.
+        \item \small ai knowledge (low, medium, high), career anxiety (No anxiety, low, medium, high), age, and gender.
+        \item \small Voluntary survey: AI-anxious students more likely to respond.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figs/table_summary.png}
+    \end{column}
+  \end{columns}
+{\tiny \hfill Source: \url{https://data.mendeley.com/datasets/r3xh8sd764/3}}
+\end{frame}
+
+\begin{frame}{Students by University}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\textwidth,
+                     height=0.55\textheight,
+                     keepaspectratio]{figs/summary.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Methods: Data Analysis}
+\begin{center}
+    \large Is AI knowledge associated with career anxiety?
+\end{center}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.90\textwidth,
+                     height=0.75\textheight,
+                     keepaspectratio]{figs/Career_Anxiety_by_AI_Knowledge.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Methods: Data Collection}
+\large We built a classifier and used the SocialCrawl API to parse through social media accounts from Facebook and Instagram from all 5 universities.
+\begin{itemize}
+    \item Our classifier flags posts that mention AI and appear to promote an event, allowing us to compare the visible promotion of AI-related events across clubs and universities.
+\end{itemize}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\textwidth,
+                     height=0.55\textheight,
+                     keepaspectratio]{figs/classifier_code.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Methods: Data Collection Summary}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth,
+                     height=0.7\textheight,
+                     keepaspectratio]{figs/Table2_classified_summary.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Data Collection Results: Campus AI activity and Student AI knowledge}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\textwidth,
+                     height=0.55\textheight,
+                     keepaspectratio]{figs/scatterplot.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Methods: Data Cleaning \& Preparation}
+
+\begin{itemize}
+    \item Downloaded version 2 of the main data set.
+    \item Web-scraped AI events from social media of different clubs within the universities.
+    \item Cleaned the scraped data and used it for analysis with the survey data.
+    \item For cleaning, matched every club to a university and standardized names of universities, and removed a page that was not a club.
+    \item Picture at the university level.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Methods: Probit/logit regression for robustness}
+\large Regression analysis: relationship between ai knowledge and career anxiety
+\begin{itemize}
+    \item Outcome: 0-no anxiety, 1- low anxiety, 2- medium anxiety, 3- high anxiety
+    \item Predictor: AI knowledge (low medium high) and AIOE index OLS,  ordered logit and probit.
+    \item With and without controls (age, gender, year, AI future perspective).
+\end{itemize}
+\end{frame}
+
+\end{document}
+
+\begin{frame}{AI Occupational Exposure- Felten, Raj \& Seamans (2021)}
+\begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item \small Match various AI capabilities with O*NET occupational abilities and weight by job characteristics.
+        \item \small Aggregate to generate occupation-level AI exposure scores.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=0.8\textwidth]{figs/aioe1.png}
+
+      \vspace{0.2cm}
+
+      \includegraphics[width=0.8\textwidth]{figs/aioe2.png}
+    \end{column}
+\end{columns}
+
+\vspace{0.2cm}
+\tiny 1. Probst, T. M., Petitta, L., Barbaranelli, C., Ghezzi, V., \& Austin, C. (2026). In the shadow of AI: How industry exposure to AI and occupation insecurity fuel moral disengagement and counterproductive work behaviors. Occupational Health Science.
+
+\tiny 2. Green, J., Grant, Z., Evans, G., \& Inglese, G. (2025). Linking artificial intelligence job exposure to expectations: Understanding AI losers, winners, and their political preferences. Research and Politics, 12(2). 
+
+
+\end{frame}
+
+\begin{frame}{Methods - LLM-assisted occupation matching}
+\begin{itemize}
+    \item We match student-reported career path to standardized occupation titles and assign the corresponding AIOE score to each matched occupation.
+\end{itemize}
+\begin{figure}
+     \centering
+     \includegraphics[width=0.9\textwidth]{figs/llm.png}
+\end{figure}
+\end{frame}
+
+\section{Results}
+
+\begin{frame}{Results: AIOE and Career Path}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth,
+                     height=0.7\textheight,
+                     keepaspectratio]{figs/correlation.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Results: OLS, Ordered probit/logit regression output}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth,
+                     height=0.7\textheight,
+                     keepaspectratio]{figs/Regression_table.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Results: Marginal Effects}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth,
+                     height=0.7\textheight,
+                     keepaspectratio]{figs/output.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Results: Marginal Effects Continued..}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth,
+                     height=0.7\textheight,
+                     keepaspectratio]{figs/outputcontrol.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Results: Marginal Effects Continued...}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth,
+                     height=0.7\textheight,
+                     keepaspectratio]{figs/plot_ame_forest.png}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Limitations}
+    \large 1. Sample Selection
+    \begin{itemize}
+        \item \small Self-selection bias and skewed sample
+        \begin{itemize}
+            \item \tiny Data were obtained from an online survey. Individuals who are more interested in AI are more likely to participate, which could cause the sample to deviate from the general students. (Over half of the respondents hold IT/DS/AI - related career goals.)
+        \end{itemize}
+    \end{itemize}
+    
+    \large 2. Data processing
+    \begin{itemize}
+        \item \small Subjective questionnaire design and measurement bias
+        \begin{itemize}
+            \item \tiny The key variables, such as career anxiety and AI knowledge, rely on respondent’s subjective answers. Differences in personal understandings and immediate emotions may interfere with responses.
+        \end{itemize}
+        \item \small Web-scraping omissions
+        \begin{itemize}
+            \item \tiny Due to language differences, the program we wrote may fail to identity research-relevant content written in local language. 
+        \end{itemize}
+        \item \small Cross-context transferability of the index measure 
+        \begin{itemize}
+            \item \tiny The occupation-level AIOE index originates from a research based on U.S. data. We therefore should acknowledge that applying this index to the context of other countries may lead to attenuation of its measure performance.
+        \end{itemize}
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}{Limitations (continued..)}
+\large 3. Conclusion Inference
+\begin{itemize}
+    \item \small Omitted variable bias
+    \begin{itemize}
+        \item \tiny Career group is a strong confounder. We exclude it in the regression to retain the observable effects of AIOE. And besides occupation classification, unobserved factors,such as students’ prior AI proficiency, academic performance and family financial situation, also influence their career selection and anxiety, causing omitted variable bias.
+    \end{itemize}
+    \item \small Lack of causal interpretation
+    \begin{itemize}
+        \item \tiny We cannot establish causation based on cross-sectional data and research. The estimated coefficient only show the correlation between dependent variable and independent variable.
+    \end{itemize}
+\end{itemize}
+\end{frame}
