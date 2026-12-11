@@ -1,0 +1,247 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{times}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{soul}
+\usepackage{placeins}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage{wrapfig}
+\titlespacing\section{0pt}{0pt plus 0pt minus 2pt}{0pt plus 0pt minus 2pt}
+\titlespacing\subsection{0pt}{0pt plus 0pt minus 2pt}{0pt plus 0pt minus 2pt}
+\titlespacing\subsubsection{0pt}{0pt plus 0pt minus 2pt}{0pt plus 0pt minus 2pt}
+
+\title{Career Anxiety, AI Occupational Exposure, and AI Knowledge among University Students in Bangladesh}
+
+
+\author{
+Adib Zainab \and Emjaheed Salma \and Robles Emili \and Wang Box
+}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\small
+Artificial intelligence is reshaping the job market that university students are trying to enter after graduating, but it’s not clear whether familiarity with AI eases or heightens students’ career anxiety. This study is focused on examining whether AI engagement and occupational exposure to AI are associated with career anxiety, using survey data from 3,156 students at five Bangladeshi universities. The data measures engagement through self-rated AI knowledge. We also assign each student an AI Occupational Exposure (AIOE) score, using an LLM to match their intended career to standardized occupations. Additionally, we scraped 678 Instagram and Facebook posts from university clubs to identify any AI-related activity at each institution. We estimate OLS models with robust standard errors and check them with ordered logit and probit models. The results contradict our initial hypothesis: higher AIOE is associated with lower career anxiety, and students with high AI knowledge report anxiety 0.167 points lower on a 0-3 scale than those with low or no knowledge. However, more pessimistic views about AI replacing human jobs are associated with more anxiety. These results suggest that students’ career anxiety is associated with what they expect AI to do, rather than how exposed their careers are. 
+
+\end{abstract}
+
+\section{Introduction}
+
+Artificial intelligence (AI) is changing how people study and work, and it has raised questions about which jobs will remain for those about to enter the labor market. The evidence so far is mixed. A review of early research concludes that AI's effect on overall U.S.\ employment has likely been small to date (Mahoney et al., 2026). The same review notes that unemployment among recent college graduates reached 5.6\% in early 2026, which AI may partly explain. Its authors stress that this early evidence is not the final word. Worry about AI can matter even while its measured effects remain uncertain. One might expect people who use AI more to feel more reassured by it. However, U.S.\ workers who use AI daily or several times a week are more than twice as likely as infrequent users to expect their jobs to be eliminated within five years (Makridis, 2026).
+
+University students face a distinct situation because they are preparing for careers that AI may reshape before they begin them. In a survey of 3,156 students at five Bangladeshi universities, about 52\% reported moderate career anxiety due to AI and about 15\% reported high anxiety (Islam et al., 2026). Students are encouraged to learn and use AI tools, yet some of those tools may also change the work they hope to do. It is therefore important to know whether students who are more familiar with AI feel more or less anxious about their future jobs. The answer could inform how universities combine AI training with career guidance and prepare students accordingly.
+
+This project examines that relationship using the Bangladeshi student survey published by Islam et al.\ (2026). The survey does not record how often students use AI. This study therefore describes AI engagement through self-rated AI knowledge and the main AI tools students report using. Career anxiety is measured by a single self-reported item with four levels, from no anxiety to high anxiety. We also added an additional variable to the dataset for a more neutral relationship between career anxiety and AI occupational Exposure using Felten et al.\ (2021) method.
+
+To add institutional context, this project also uses web scraping to gather information on AI-related events and clubs at the five surveyed universities: Daffodil International University, Jahangirnagar University, American International University-Bangladesh, the University of Dhaka, and Chittagong University of Engineering and Technology. The survey also identifies each respondent's university. By collecting social media data, this helps us measure the extent of AI-related activity at these five institutions. The scraped information describes the setting in which students study and engage. It is compared side by side with students' AI knowledge, but it is not used to directly test whether events or clubs are associated with career anxiety. The main question is whether university students' engagement with AI is associated with their anxiety about future careers and whether higher AI Occupational Exposure is associated with more anxiety. Our hypothesis is that students who have higher AI Occupational Exposure and those who use AI are also those who are more anxious about their future careers.
+
+\section{Related work}
+
+Recent empirical studies suggest that the growing adoption of artificial intelligence is associated with increasing concerns about employment security and future career prospects, even in the absence of measurable labor-market displacement. Hartley et al. (2026), using a multi-wave survey of approximately 25,100 U.S. workers, find that the average worker perceives a 20\% probability of losing their job to generative AI within two years. However, the authors find no statistically significant evidence of increased layoffs or reduced job postings in more AI-exposed occupations. Interestingly, workers in highly AI-exposed occupations and those who use AI more intensively report greater fears of displacement. Similarly, Wysiński (2025), examining 816 working-age adults in Poland, finds that perceived AI-related job displacement varies across socioeconomic and occupational groups. Higher educational attainment and greater financial savings are associated with lower fears of replacement, whereas agricultural workers and residents of very large cities report greater concerns. Together, these findings suggest that perceived vulnerability to AI-driven employment disruption is shaped not only by occupational exposure but also by individuals' socioeconomic circumstances and direct experiences with AI technologies.
+
+Other studies provide more direct evidence of the relationship between AI-related concerns and career anxiety. Dağ et al. (2026), studying 821 health sciences students in Turkey, found a positive and statistically significant association between AI anxiety and job-search anxiety. Their regression results further demonstrate that AI anxiety remains a significant predictor of job-search anxiety after controlling for sociodemographic characteristics. Similarly, Shahzad et al. (2026), examining 400 university students in Pakistan, find that fear of AI replacement is positively associated with anxiety (=0.43, p<0.001) and career insecurity (=0.52, p<0.001), while negatively associated with life satisfaction (=-0.31, p<0.001). Collectively, these studies indicate that concerns about AI-driven job displacement are associated with greater employment-related anxiety and uncertainty about future career opportunities. While existing research has examined the relationship between perceived AI replacement risks, AI-related anxiety, and career insecurity, the present study focuses on the relationship between AI occupational exposure (AIOE), AI knowledge level and career anxiety. Specifically, it examines whether individuals in occupations with different levels of AI exposure report different levels of anxiety about their future careers in the context of increasing AI adoption.
+
+\section{Data}
+
+\subsection{Career anxiety in the age of artificial intelligence}
+
+This project uses the data set \emph{Career anxiety in the age of artificial intelligence: Survey data of university students in Bangladesh} (Islam et al., 2026), which contains responses from 3,156 students collected through an online Google Forms survey. Respondents are from five universities in Bangladesh reported in Table 1. Respondents were 18 to 27 years old ($M = 21.5$), 61.2\% were male and 38.8\% female, and they were in their first (35.5\%), second (31.2\%), third (24.1\%), or fourth (9.2\%) academic year. The data file has 13 variables: a participant ID, age, gender, academic year, self-rated AI knowledge, AI tools used, intended career path, the AI tool perceived in relation to career threat, views on AI's future role, whether AI can replace human jobs, the expected timing of an AI takeover, career anxiety, and consent. Most students rated their AI knowledge as medium (75.2\%), followed by low (16.6\%), high (6.8\%), and none (1.4\%). Career anxiety, the main outcome, was medium for 51.8\% of students, low for 20.5\%, high for 14.6\%, and absent for 13.1\%. Each row in the file represents a student who participated in the survey. The file includes university and club name variables, so results can be compared across the five institutions. The second version does include those two columns, and that is the version we used. The third version removes those two columns, but the number of rows does not change between the second and third versions. We used the second version because these two columns were important for our analysis. A limitation of this survey is that those who are more worried about AI may be more prone to taking the survey than those who are less worried. This can exaggerate the anxiety levels as the sample may have more anxious students because of this.
+
+% TABLE 1: Survey respondents by university
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Table1_University_Summary.png}
+\end{figure}
+
+\subsection{Social Media Data}
+
+In addition to the original student survey, we collected social media data from Instagram and Facebook accounts to measure the promotion of AI-related events across university clubs. When scraping through the different social media accounts, we focused on collecting the club name, post caption, and its url by using the SocialCrawl API to retrieve the publicly available posts. We first compiled a list of university clubs and their corresponding Instagram and Facebook accounts, and then used the SocialCrawl API to retrieve the most recent posts, up to 3 pages. We decided to exclude group Facebook pages because the API couldn't scrape them. The resulting dataset contains the individual social media posts which were also linked to their respective university and clubs accounts. A lot of the captions we collected were written in Bengali and English, so we tried to translate the Bengali captions into English with a python translation library but the tool had a limit of 500 characters and usage at 5000 characters per day, and splitting the captions into chunks wasn't feasible within the timeline of the project so instead we continued with a keyword classification to apply to the captions.
+
+To identify AI-related event promotions, we developed a keyword-based classifier that evaluated captions along two key terms: AI-related content and event-related content. The first category identified posts containing terms associated with artificial intelligence, such as ``ai'', ``a.i.'', ``artificial intelligence'', ``machine learning'', ``generative ai'', etc. The second category identified event-related language, including ``workshop'', ``seminar'', ``conference'', etc. Using these two categories, we classified posts according to whether they contained AI-related keywords, event-related keywords, or both. Table 2 shows us the results from the classified data, as we were able to collect 678 total posts from the university clubs, with 45 being AI-related posts and 28 being both AI and event-related posts. We realize that this is a small sample size to compare against but are also reminded that this additional data isn't being used to prove whether or not there's a causal relationship but rather exploring our main hypothesis on whether students' engagement with AI is associated with their anxiety on future careers.
+
+% TABLE 2: Summary of classified social-media post records
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Table2_classified_summary.png}
+\end{figure}
+
+\subsection{University-Specific Information}
+
+The web scraper file is where the code for scraping university-specific information is. This information is useful for future analysis if we wanted to control for university specifics in our regression. It scraped university sector and founding year from Wikipedia pages associated with the universities. It used BeautifulSoup to parse through the website.
+
+\subsection{AIOE}
+
+\subsubsection{AI occupational exposure (AIOE)}
+
+The primary data of this research come from an online survey on AI-related anxiety, which include many subjective questions, such as self-assessed AI proficiency and perceived risk of occupational replacement. Subjective survey measures are susceptible to respondents' personal experiences, cognitive limitations, stereotypes and transient emotional states, and may deviate from the actual AI technological shocks that students encounter in reality, making it difficult to disentangle the true sources of career anxiety. To mitigate this concern, we adopt the AIOE index. AIOE is constructed from occupational task characteristics and independent of individual perception. Given its conceptual link with AI usage and career anxiety, it can serve as an objective benchmark to complement and cross-validate results derived from subjective survey indicators.
+
+AI occupational exposure (AIOE), developed by Felten et al.\ (2021), quantifies the overlap between the ability requirements of an occupation and the capabilities of AI system. This index is calculated by weighting the matching result between O*NET occupational ability data (Designed by U.S.\ Department of Labor) and different capabilities of AI. A higher AIOE score means an occupation is more influenced by AI. prior studies tried to use AIOE to contract individual perceptions and subsequent outcomes. Green et al.\ (2025) examine whether AI occupational exposure aligns with individuals' expectation of AI. Probst et al.\ (2026) show that industry-level AI exposure amplifies workers' career insecurity and leads to negative workplace behaviors. In our research, AIOE acts as an independent variable to compare against students' self-reported AI knowledge and AI future perspective.
+
+\subsubsection{LLM-assisted introduction of AIOE}
+
+To incorporate AIOE into the source dataset, we should convert the `career path' variable in the row data into standardized occupation from the AIOE reference table, so that each students' desired career could be assigned an AIOE score. We called DeepSeek API to process all entries in the line `career path'. The LLM was instructed to match each student-provided occupation text to the most semantically similar standardized occupation from a list of over 800 benchmark occupations (System-prompt). After obtaining the initial matching result, we manually reviewed and revised them case by case. For ambiguous responses such as ``researcher'', we took the average AIOE score across standardized researcher occupation in different domains. This matching pipeline enables us to map open-end career responses to AIOE scoring system.
+
+\subsection{Descriptive Statistics}
+
+We grouped the free-text career answers into nine name groups using keyword rules, with unmatched answers labelled ``Other''. When several groups matched, the first keyword in the answer decided. Most of the respondents in the dataset are interested in pursuing careers in software and IT development, Research and Academia and Data Science and AI as shown in figure 1.
+
+% Figure 1
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Figure1_desired_career_path.png}
+\end{figure}
+
+Based on the grouped careers, we also averaged the career anxiety by gender for each career group as shown in figure 2. This graph demonstrates that the most of the career paths have an average career anxiety between 1.8 to 2.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Figure2_ai_knowledge_by_career_gender.png}
+\end{figure}
+
+We also plotted the distribution of AI knowledge within each career path by gender. We can see that the share of respondents with medium AI knowledge is the highest across all career paths and genders. The share of respondents with low knowledge is higher among females than males, while the share of respondents with high knowledge is higher among males than females as shown in figure 3.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Figure3_AI_knowledge_distribution_by_career_gender.png}
+\end{figure}
+
+
+Fourth year students have the highest average career anxiety followed by the third year students.
+
+\FloatBarrier
+
+\section{Methods}
+
+To clean the AI posts scraped data, we dropped an observation that was not a club, which might have ended up there by including the wrong link in the data set of the links to scrape from. We also made sure university names in the web-scraped data match the university names in the main data set. For example, the web-scraped data has ``Dhaka University,'' but we changed it to ``University of Dhaka'' to match how it is coded in the main data set. This allows for smoother merging. This is in the ``Web-scraped university social media data'' in the \texttt{01\_data\_visualization} file.
+
+To merge the data, we grouped by university for the scraped AI events data, and we grouped by university for the main data set. We then inner joined them. An inner join is a good choice here because we have exactly 5 universities in total in both grouped-by datasets. Each row from one dataset matched a row from the other dataset, so everything is kept.
+
+The variables of interest are AI knowledge, which is coded as low, medium, and high, career anxiety, which is coded as no anxiety, low, medium, and high, and student characteristic variables that we used as controls such as age, gender, and academic year. These variables are self-reported. The career anxiety score is the main dependent variable, and the AI knowledge is the main independent variable of interest. We also have a high ai knowledge variable derived from the survey by creating a dummy variable from ai knowledge. It is 1 if the person chooses high and 0 if their AI knowledge is low or medium. Finally, we have AIOE, which is the score that each student gets from their planned career. The higher the AIOE, the more exposed to AI their career is.
+
+Using different model specifications, we are able to assess the robustness of the results. This analysis is not causal, but inferential, not to predict anxiety in future students.
+
+This study uses ordinary least squares (OLS) to examine how AI occupational exposure and AI knowledge are associated with career anxiety among higher education students. Figure 4 shows that average career anxiety varies widely across occupations, particularly among those with few students. The largest occupation groups have similar average anxiety despite differing in AI exposure. Figure 5 demonstrates the average career anxiety of students by AI knowledge. There is a clear trend that as AI knowledge increases average anxiety decreases.
+
+
+
+Our expectation is that students who are in the more exposed career paths to AI are positively associated with career anxiety since they are at higher risk of their careers being replaced with AI. We estimate two specifications.
+
+The first model includes only the main explanatory variables:
+\begin{equation}
+\text{Anxiety}_i = \beta_0 + \beta_1 \text{AIOE}_i + \beta_2 \text{Knowledge2}_i + \beta_3 \text{Knowledge3}_i + \varepsilon_i
+\end{equation}
+
+The second model adds individual control variables:
+\begin{equation}
+\text{Anxiety}_i = \beta_0 + \beta_1 \text{AIOE}_i + \beta_2 \text{Knowledge2}_i + \beta_3 \text{Knowledge3}_i + \gamma' X_i + \varepsilon_i
+\end{equation}
+where $i$ indexes students and $\varepsilon_i$ is the error term.
+
+\textbf{Dependent variable.} $\text{Anxiety}_i$ is self-reported career anxiety regarding AI, coded 0 (none), 1 (low), 2 (medium) and 3 (high).
+
+\textbf{Explanatory variables.} $\text{AIOE}_i$ is the AI occupational exposure score of the occupation matched to student $i$'s intended career path. $\text{Knowledge2}_i$ and $\text{Knowledge3}_i$ are indicators for AI knowledge levels 2 and 3. Levels 0 and 1 are combined to form the reference category.
+
+\textbf{Control variables.} The vector $X_i$ contains an indicator for female students, age in years, indicators for second, third and fourth year (first year is the reference), and the AI future perspective score. Career field is not included as a control because it overlaps strongly with AIOE, which would make the exposure coefficient difficult to identify.
+
+\textbf{Estimation.} Heteroskedasticity-robust (HC1) standard errors are reported. The coefficients of interest, $\beta_1$, $\beta_2$ and $\beta_3$, measure the difference in the anxiety score associated with each variable, holding the other included variables constant. OLS treats anxiety as a continuous variable. Since the outcome is ordinal, both specifications are re-estimated using ordered logit and ordered probit models, and average marginal effects are reported for the specification with controls. Because AIOE is assigned at the occupation level, the OLS models are also checked using standard errors clustered by occupation.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Figure4_AIOE_anxiety.png}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Figure5_career_anxiety_by_ai_knowledge.png}
+\end{figure}
+
+\FloatBarrier
+
+\section{Results}
+
+\subsection{OLS Estimates}
+
+Table 3 presents the OLS estimates of career anxiety. Column (1) reports the baseline specification without additional individual-level controls, while Column (2) includes controls for gender, age, academic year, and AI future perspectives.
+
+% TABLE: OLS estimates of career anxiety
+
+AI occupational exposure (AIOE) is negatively associated with career anxiety and remains statistically significant after controlling for individual characteristics. In the fully controlled specification, a one-unit increase in AIOE is associated with a 0.123-point decrease in the expected career anxiety score on the 0--3 scale ($p < 0.05$), holding other variables constant. To provide a more meaningful interpretation of the magnitude, a one-standard-deviation increase in AIOE is associated with a 0.034-point decrease in career anxiety. This finding suggests that students pursuing career paths with greater exposure to AI do not necessarily experience greater career anxiety. One possible explanation is that these students may feel more confident about adapting to technological changes or perceive themselves as better prepared to enter an increasingly AI-driven labor market.
+
+AI knowledge is also significantly associated with career anxiety. Students in the highest AI knowledge category report 0.167 points lower career anxiety than students in the low or no AI knowledge, holding other variables constant ($p < 0.05$). This finding is consistent with the possibility that greater familiarity with AI is associated with greater confidence in navigating changes in the labor market. In contrast, the coefficient for the intermediate AI knowledge category is close to zero and statistically insignificant, suggesting no detectable difference in career anxiety relative to the low AI knowledge category.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Table_3_OLS.png}
+\end{figure}
+
+Among the control variables, AI future perspective is positively and significantly associated with career anxiety ($\beta = 0.081$, $p < 0.01$). The variable captures students' perceptions of AI's potential to replace human employment, with higher values representing increasingly pessimistic views. The results indicate that a one-unit increase in the AI future perspective scale is associated with a 0.081-point increase in the expected career anxiety score, holding other variables constant. This suggests that students who perceive AI as a greater threat to future employment tend to report higher levels of career anxiety.
+
+Finally, fourth-year students report higher career anxiety than first-year students, the reference category ($\beta = 0.108$, $p < 0.1$). This may reflect greater concerns about the transition from university into the labor market as graduation approaches. Gender, age, and the remaining academic-year categories are not statistically significant.
+
+\subsection{Ordered Logit and Probit Models}
+
+As a robustness check, ordered logit and ordered probit models are estimated to account for the ordinal nature of the career anxiety outcome. The regression results are presented in Table 4. Overall, the signs and statistical significance of the coefficients are broadly consistent with the OLS estimates. However, because ordered logit and probit are nonlinear models, their coefficients cannot be interpreted directly as changes in the probability of reporting a particular anxiety level. Therefore, Table 4 presents the average marginal effects (AMEs) for each of the four anxiety categories. Since the ordered logit and probit models produce very similar marginal effects, the following discussion focuses primarily on the ordered logit results.
+
+% TABLE 4: Ordered logit and probit
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Table4_Ordered.png}
+\end{figure}
+
+The results for AIOE remain statistically significant across all four anxiety categories. A one-unit increase in AIOE is associated with a 3.1 percentage-point increase in the probability of reporting no career anxiety and a 2.9 percentage-point increase in the probability of reporting low career anxiety. Conversely, the probability of reporting medium and high career anxiety decreases by 2.7 and 3.4 percentage points, respectively. These findings reinforce the OLS results, suggesting that students in occupations with greater AI exposure are more likely to report no or low career anxiety and less likely to report medium or high career anxiety.
+
+% TABLE 5: Average marginal effects on career anxiety
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/Table5.png}
+\end{figure}
+
+
+The results for AI knowledge category 3 are statistically significant at the 10\% level across all four anxiety categories. Compared with students in the reference category (low or no AI knowledge), those in the highest AI knowledge category have a 4.1 percentage-point higher probability of reporting no career anxiety and a 3.4 percentage-point higher probability of reporting low career anxiety. Conversely, they have a 3.8 percentage-point lower probability of reporting medium anxiety and a 3.7 percentage-point lower probability of reporting high anxiety. These findings suggest that greater AI knowledge is associated with lower levels of career anxiety, potentially because students with greater familiarity with AI feel better prepared to navigate changes in the labor market. The intermediate AI knowledge category, however, does not exhibit statistically significant marginal effects.
+
+AI future perspective is also statistically significant across all four anxiety categories at the 1\% level. A one-unit increase in the AI future perspective scale is associated with a 2.0 percentage-point decrease in the probability of reporting no anxiety and a 1.9 percentage-point decrease in the probability of reporting low anxiety. Conversely, the probability of reporting medium and high career anxiety increases by 1.7 and 2.2 percentage points, respectively. This suggests that increasingly pessimistic perceptions of AI's future impact on employment are associated with a greater likelihood of experiencing higher levels of career anxiety.
+
+Taken together, the results reveal an interesting distinction between occupational exposure to AI and perceptions of its future consequences. While greater occupational exposure is associated with lower career anxiety, more pessimistic perceptions of AI's potential impact on employment are associated with higher anxiety. This highlights the importance of distinguishing between exposure to technological change and individuals' expectations about its consequences when examining AI-related career anxiety.
+
+\section{Discussion and Conclusion}
+
+\subsection{Limitations}
+
+We acknowledge that this study still has several limitations. The online survey suffers from self-selection bias, as students with greater interest in AI are more likely to participate; over half of respondents hold IT, data science or AI-related career goals, which weakens generalizability to the wider student population. Subjective self-report measures for career anxiety and AI knowledge may be biased by personal interpretation and transient emotional states. Language barriers may also cause omissions during web scraping. Moreover, the AIOE index, developed from U.S.\ occupational data, may show poorer measurement performance in other national settings. Finally, the cross-sectional design prevents causal inference. Unobserved confounders such as prior AI proficiency, academic performance and family financial status create omitted variable bias, meaning our coefficients only capture correlational relationships.
+
+\subsection{Next Steps}
+
+Going further, we hope to refine our dataset. We will broaden our sampling scope to include students from a wider range of academic backgrounds, regions and national contexts. Second, for subjective survey items, we will explore replacements with more objective measures. For instance, self-reported AI proficiency could be substituted by the volume of tokens consumed over the past thirty days. Additionally, for the text-matching procedure used to construct AIOE, we will run the same task across multiple LLMs and compare the outputs as a robustness check, so as to improve matching accuracy. Lastly, we would like to incorporate mediators such as perceived labour market shifts and the degree of certainty about one's career direction. This allows us to unpack the underlying factors driving students' career anxiety with greater nuance.
+
+\section*{References}
+
+\small
+
+Dağ, E., Nal, M., Topuz, İ., et al. (2026). Artificial intelligence perceptions and career anxiety among health sciences students. \emph{Scientific Reports, 16}, Article 14781. \url{https://doi.org/10.1038/s41598-026-42030-z}
+
+Felten, E., Raj, M., \& Seamans, R. (2021). Occupational, industry, and geographic exposure to artificial intelligence: A novel dataset and its potential uses. \emph{Strategic Management Journal, 42}(12), 2195--2217. \url{https://doi.org/10.1002/smj.3286}
+
+Green, J., Grant, Z., Evans, G., \& Inglese, G. (2025). Linking artificial intelligence job exposure to expectations: Understanding AI losers, winners, and their political preferences. \emph{Research and Politics, 12}(2). \url{https://doi.org/10.1177/20531680251337897}
+
+Hartley, J. S., Jolevski, F., Melo, V., \& Moore, B. (2026, August 31). \emph{Job loss fears in the first years of generative artificial intelligence}. \url{https://static1.squarespace.com/static/5db66111f991e52a4912a9cb/t/6a96041d46741812cbb322ad/1788216353416/HJMM_August_2026_AI_JobLoss_Fears.pdf}
+
+Islam, S., Piyas, B. R. C., Tisha, F. J., Nayem, H. K., Rahman, S., Preenon, B. R. C., \& Hossen, S. (2026). Career anxiety in the age of artificial intelligence: Survey data of university students in Bangladesh. \emph{Data in Brief, 67}, Article 112924. \url{https://doi.org/10.1016/j.dib.2026.112924}
+
+Mahoney, N., McEntarfer, E., \& Wahal, K. (2026, July). \emph{What is really happening to jobs? Separating AI hype from reality} [Policy brief]. Stanford Institute for Economic Policy Research. \url{https://siepr.stanford.edu/publications/policy-brief/what-really-happening-jobs-separating-ai-hype-reality}
+
+Makridis, C. (2026, September 9). \emph{Using AI more does not reassure workers, managers do}. Gallup. \url{https://www.gallup.com/workplace/713231/ai-not-reassure-workers-managers-do.aspx}
+
+Probst, T. M., Petitta, L., Roll, L., et al. (2026). In the shadow of AI: How industry exposure to AI and occupation insecurity fuel moral disengagement and counterproductive work behaviors. \emph{Occupational Health Science, 10}, 27. \url{https://doi.org/10.1007/s41542-026-00272-3}
+
+Shahzad, S., Khan, M. M., Rehman, A., \& Bari, Z. (2026). Fear of AI replacement and its relationship with anxiety, career uncertainty, and life satisfaction. \emph{Pakistan Journal of Positive Psychology, 3}(7), 163--171. \url{https://doi.org/10.67785/pjpp.7.357}
+
+Wysiński, P. (2025). AI, fear and employment: A nationwide study of perceived job displacement. \emph{Scientific Papers of Silesian University of Technology. Organization and Management Series}, (227). \url{https://doi.org/10.29119/1641-3466.2025.227.46}
+
+\end{document}
