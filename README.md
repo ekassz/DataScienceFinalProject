@@ -1,4 +1,4 @@
-# Data Science Foundations Final Project
+# Career Anxiety, AI Occupational Exposure, and AI Knowledge among University Students in Bangladesh
 
 **Authors:** Zainab Adib, Emili Robles, Salma Emjaheed, and Boxiong Wang
 
